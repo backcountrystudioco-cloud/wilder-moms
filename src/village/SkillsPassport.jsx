@@ -167,7 +167,7 @@ function getCategoryProgress(categoryKey, checkins) {
 
 // Confetti particle component
 function ConfettiParticle({ delay, x }) {
-  const colors = ['#D2961E', '#8C1E00', '#B43C1E', '#F2A57B', '#96963C']
+  const colors = ['#D2961E', '#8C1E00', '#B43C1E', '#F2A57B', '#A05828']
   const color = colors[Math.floor(Math.random() * colors.length)]
   
   return (

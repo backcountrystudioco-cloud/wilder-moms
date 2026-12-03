@@ -17,7 +17,7 @@ const storyCircles = {
     name: 'Trail Tales',
     tagline: 'The miles and the moments',
     description: 'The hike where everything went wrong and somehow became the best day. The discovery on a Tuesday afternoon. The trail magic you didn\'t expect.',
-    color: '#5A6428',
+    color: '#A05828',
     bgColor: '#F2F5E8',
     icon: ''
   },

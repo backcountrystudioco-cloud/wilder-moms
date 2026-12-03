@@ -43,7 +43,7 @@ export const DIMENSIONS = {
     id: 'restoration',
     name: 'Restoration',
     chapter: 'Places to Exhale',
-    color: '#96963C', // olive
+    color: '#A05828', // clay, sampled from the logo
     accent: 'bg-olive/15',
     text: 'text-olive',
     border: 'border-olive/30',

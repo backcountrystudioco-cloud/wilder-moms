@@ -54,7 +54,7 @@ const categoryLabels = {
 }
 
 const categoryColors = {
-  nature: 'bg-[#5A6428]/10 border-[#5A6428]/30',
+  nature: 'bg-[#A05828]/10 border-[#A05828]/30',
   recycling: 'bg-slate/10 border-slate/30',
   craft: 'bg-ember/10 border-ember/30',
   food: 'bg-olive/10 border-olive/30',

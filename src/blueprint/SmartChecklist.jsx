@@ -119,8 +119,8 @@ export default function SmartChecklist({ items, checkedItems = [], onToggle, tit
                   onClick={() => handleToggle(index)}
                   className="flex-shrink-0 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all duration-200 mt-0.5"
                   style={{
-                    backgroundColor: isChecked ? '#96963C' : 'transparent',
-                    borderColor: isChecked ? '#96963C' : '#D2B496'
+                    backgroundColor: isChecked ? '#A05828' : 'transparent',
+                    borderColor: isChecked ? '#A05828' : '#D2B496'
                   }}
                 >
                   <motion.svg

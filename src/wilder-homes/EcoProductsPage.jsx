@@ -14,7 +14,7 @@ import {
 
 const categoryColors = {
   'Paints & Finishes': 'bg-[#8C4A14]',
-  'Building Materials': 'bg-[#5A6428]',
+  'Building Materials': 'bg-[#A05828]',
   'Interiors': 'bg-[#464F5F]',
   'Kids & Baby': 'bg-[#7B3E88]',
   'Furniture': 'bg-[#3D5A80]'
@@ -224,7 +224,7 @@ export default function EcoProductsPage() {
               className={`
                 px-3 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1
                 ${showSmallBrandsOnly
-                  ? 'bg-[#5A6428] text-white' 
+                  ? 'bg-[#A05828] text-white' 
                   : 'bg-white text-inkll border border-inkll/10 hover:border-inkll/30'
                 }
               `}
@@ -371,7 +371,7 @@ export default function EcoProductsPage() {
               <div className="flex items-center gap-2 mb-3">
                 <p className="text-inkll text-sm">{product.brand}</p>
                 {product.smallBrand && (
-                  <span className="text-xs bg-[#5A6428]/10 text-[#5A6428] px-2 py-0.5 rounded-full">Small Brand</span>
+                  <span className="text-xs bg-[#A05828]/10 text-[#A05828] px-2 py-0.5 rounded-full">Small Brand</span>
                 )}
                 {product.womenOwned && (
                   <span className="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full">Owned</span>

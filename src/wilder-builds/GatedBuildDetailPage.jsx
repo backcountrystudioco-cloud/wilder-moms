@@ -221,7 +221,7 @@ export default function GatedBuildDetailPage() {
                 <p className="text-inkl">Checking your library access…</p>
               </div>
             ) : hasAccess ? (
-              <div className="bg-gradient-to-br from-[#2D5A3D] via-[#5A6428] to-[#96963C] rounded-3xl p-8 md:p-10 text-white text-center relative overflow-hidden">
+              <div className="bg-gradient-to-br from-[#8C1E00] via-[#A05828] to-[#C05820] rounded-3xl p-8 md:p-10 text-white text-center relative overflow-hidden">
                 <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-gold/20 blur-3xl pointer-events-none" />
                 <p className="text-xs font-medium uppercase tracking-widest text-gold mb-2 relative">
                   You have access

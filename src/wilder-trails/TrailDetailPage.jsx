@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '@clerk/react'
-import { hikes } from './hikes'
+import { trailById } from './trailCatalogData'
 import { useLocation } from '../hooks/useLocation'
 import { useWeather } from '../hooks/useWeather'
 import { useWilderTrails } from './WilderTrailsContext'
@@ -112,7 +112,7 @@ const difficultyColors = {
 const difficultyLabels = {
   easy: 'Easy',
   moderate: 'Moderate',
-  challenging: 'Challenging',
+  challenging: 'Hard',
 }
 
 // Get location type from trail data for activity recommendations
@@ -164,7 +164,7 @@ export default function TrailDetailPage() {
   
   // Find the hike by ID
   const hike = useMemo(() => {
-    return hikes.find(h => h.id === trailId)
+    return trailById(trailId)
   }, [trailId])
   
   // Use trail's location for weather - THIS IS THE KEY FIX
@@ -260,8 +260,8 @@ export default function TrailDetailPage() {
         >
           <div className="flex items-start justify-between">
             <div className="flex-1">
-              <div className={`inline-block px-3 py-1 rounded-full text-sm font-sans font-medium mb-4 ${difficultyColors[hike.difficulty]}`}>
-                {difficultyLabels[hike.difficulty]}
+              <div className={`inline-block px-3 py-1 rounded-full text-sm font-sans font-medium mb-4 ${difficultyColors[hike.difficulty] || 'bg-white text-ink border border-ink/15'}`}>
+                {difficultyLabels[hike.difficulty] || 'Trail'}
               </div>
               <h1 className="font-serif text-4xl md:text-5xl text-ink mb-3">
                 {hike.title}
@@ -314,19 +314,19 @@ export default function TrailDetailPage() {
         >
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             <div className="text-center">
-              <p className="text-3xl font-serif text-ember">{hike.distance}</p>
+              <p className="text-3xl font-serif text-ember">{hike.distance ?? '—'}</p>
               <p className="text-inkl font-sans text-sm">miles</p>
             </div>
             <div className="text-center">
-              <p className="text-3xl font-serif text-ember">{hike.elevationLabel}</p>
+              <p className="text-3xl font-serif text-ember">{hike.elevationLabel || '—'}</p>
               <p className="text-inkl font-sans text-sm">elevation</p>
             </div>
             <div className="text-center">
-              <p className="text-3xl font-serif text-ember">{hike.durationLabel}</p>
+              <p className="text-3xl font-serif text-ember">{hike.durationLabel || '—'}</p>
               <p className="text-inkl font-sans text-sm">duration</p>
             </div>
             <div className="text-center">
-              <p className="text-3xl font-serif text-ember">{hike.ageRange}</p>
+              <p className="text-3xl font-serif text-ember">{hike.ageRange || '—'}</p>
               <p className="text-inkl font-sans text-sm">ages</p>
             </div>
           </div>
@@ -514,7 +514,12 @@ export default function TrailDetailPage() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
-          </a>
+            </a>
+          <p className="mt-8">
+            <Link to="/trail-craft" className="text-sm text-inkl underline decoration-inkll underline-offset-4 hover:text-ember">
+              Trail crafts, after you have been out
+            </Link>
+          </p>
         </motion.div>
       </div>
     </div>

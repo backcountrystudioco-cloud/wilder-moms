@@ -1,6 +1,8 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useMemo } from 'react'
+import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Link, useSearchParams } from 'react-router-dom'
+import PaywallCard from '../components/PaywallCard'
+import { useBuildsAccess } from '../hooks/useBuildsAccess'
 import { buildCategories, builds, getBuildsByCategory } from './builds'
 import BuildCard from './BuildCard'
 import CraftCard from './CraftCard'
@@ -103,37 +105,63 @@ function PatternBanner() {
 //   5. Eco — verified eco-friendly products
 //   6. Premium Builds — monthly PDF subscription (adaptive: marketing/library)
 
-const TABS = [
-  { id: 'guides', label: 'Guides', accent: 'ember' },
-  { id: 'activities', label: 'Activities', accent: 'olive' },
-  { id: 'wildroom', label: 'Wild Room', accent: 'olive' },
-  { id: 'architect', label: 'Architect', accent: 'gold' },
-  { id: 'eco', label: 'Eco', accent: 'forest' },
-  { id: 'premium', label: 'Premium Builds', accent: 'ember' },
+const fullerReading = [
+  'The full reading of your outdoor place',
+  'What is already working, and the one change that would matter',
+  'A week of small moves for your stoop, balcony, or yard',
+  'Written for the life you are actually in',
 ]
 
-export default function WilderHomesPage() {
-  const [searchParams, setSearchParams] = useSearchParams()
-  const initialTab = searchParams.get('tab') || 'guides'
-  const [activeTab, setActiveTab] = useState(
-    TABS.some(t => t.id === initialTab) ? initialTab : 'guides'
+function OutsideScore() {
+  const { hasAccess, loading } = useBuildsAccess()
+
+  return (
+    <div className="max-w-2xl mx-auto text-left">
+      <div className="bg-white rounded-3xl border border-ink/10 p-6 md:p-8 mb-8">
+        <p className="text-ember text-[11px] font-medium uppercase tracking-[0.16em] mb-3">
+          The simple version
+        </p>
+        <h2 className="font-serif text-3xl text-ink leading-tight mb-3">
+          A few minutes on the outside you already have.
+        </h2>
+        <p className="text-inkl leading-relaxed mb-6">
+          Stoop, balcony, yard, or the tree you can reach. You see what is already working. Nothing to build.
+        </p>
+        <Link
+          to="/discover"
+          className="inline-flex items-center gap-2 bg-ember text-white px-7 py-3 rounded-full font-medium text-sm hover:bg-terra transition-colors"
+        >
+          Start here
+          <span aria-hidden="true">→</span>
+        </Link>
+      </div>
+
+      <div id="full" className="scroll-mt-24">
+        {loading ? null : hasAccess ? (
+          <Link
+            to="/welcome"
+            className="inline-flex items-center gap-2 text-ember font-medium"
+          >
+            Open the fuller reading
+            <span aria-hidden="true">→</span>
+          </Link>
+        ) : (
+          <PaywallCard
+            headline="The fuller reading"
+            eyebrow="After the simple version"
+            subhead="The simple look is free. The rest is a week of small changes, written for the place you actually have."
+            benefits={fullerReading}
+          />
+        )}
+      </div>
+    </div>
   )
+}
 
-  // Keep URL in sync with the active tab so links like /wilder-homes?tab=eco
-  // deep-link into the right section.
-  useEffect(() => {
-    const current = searchParams.get('tab')
-    if (current !== activeTab) {
-      const next = new URLSearchParams(searchParams)
-      next.set('tab', activeTab)
-      setSearchParams(next, { replace: true })
-    }
-  }, [activeTab, searchParams, setSearchParams])
-
+export default function WilderHomesPage() {
   return (
     <div className="min-h-screen bg-cream pt-20 pb-16">
       <div className="max-w-6xl mx-auto px-4">
-        {/* Page Header */}
         <motion.div
           initial="hidden"
           animate="visible"
@@ -141,77 +169,18 @@ export default function WilderHomesPage() {
           custom={0}
           className="text-center mb-10 pt-8"
         >
-          <Link
-            to="/wilder-homes?tab=premium"
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ember/10 text-ember border border-ember/25 text-xs font-medium uppercase tracking-widest hover:bg-ember/15 transition-colors mb-6"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-ember animate-pulse" />
-            New: Wilder Builds · monthly PDFs
-            <span aria-hidden>→</span>
-          </Link>
           <p className="text-inkll text-xs font-medium uppercase tracking-widest mb-4">
-            WILDER HOMES
+            Your outside
           </p>
           <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl italic text-ember leading-tight mb-6">
-            Make your home connected to nature.
+            See the place you have, then go further if you want.
           </h1>
           <p className="text-inkl max-w-2xl mx-auto leading-relaxed text-lg">
-            Free DIY guides, activities, an interactive design tool, and curated eco
-            products — everything you need to bring the outdoors in.
+            So a slow afternoon with your kids can happen here, without you running it. Start with the simple version. The longer reading waits behind that.
           </p>
         </motion.div>
 
-        {/* Pattern banner shown when the user has completed the field check */}
-        <div className="max-w-2xl mx-auto">
-          <PatternBanner />
-        </div>
-
-        {/* Internal tab navigation */}
-        <div className="flex flex-wrap gap-2 mb-10 justify-center">
-          {TABS.map(tab => (
-            <NavChip
-              key={tab.id}
-              active={activeTab === tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              accent={tab.accent}
-            >
-              {tab.label}
-              {tab.id === 'premium' && (
-                <span className="ml-1.5 inline-flex items-center justify-center w-1.5 h-1.5 rounded-full bg-ember animate-pulse" />
-              )}
-            </NavChip>
-          ))}
-        </div>
-
-        {/* Tab content */}
-        <div>
-          {activeTab === 'guides' && <GuidesTab />}
-          {activeTab === 'activities' && <CraftsTab />}
-          {activeTab === 'wildroom' && <WildRoom />}
-          {activeTab === 'architect' && <WilderCampArchitect />}
-          {activeTab === 'eco' && <EcoProductsPage />}
-          {activeTab === 'premium' && <PremiumTab />}
-        </div>
-
-        {/* Cross-sell to subscription */}
-        <div className="mt-16 bg-gradient-to-br from-[#5A3C00] via-[#8C4A14] to-[#D2961E] rounded-3xl p-8 md:p-10 text-white text-center">
-          <p className="text-xs font-medium uppercase tracking-widest text-white/70 mb-2">
-            Want premium PDFs every month?
-          </p>
-          <h3 className="font-serif text-2xl md:text-3xl italic mb-2">
-            See Premium Builds
-          </h3>
-          <p className="text-white/80 max-w-lg mx-auto mb-6">
-            Two new themed PDFs every month on the 1st — printable, beautifully
-            designed, kid-tested. From $19/month or $199/year.
-          </p>
-          <Link
-            to="/wilder-homes?tab=premium"
-            className="inline-flex items-center gap-2 bg-white text-forest px-6 py-3 rounded-full font-semibold hover:bg-cream transition-colors"
-          >
-            See Premium Builds →
-          </Link>
-        </div>
+        <OutsideScore />
       </div>
     </div>
   )
@@ -281,8 +250,8 @@ function GuidesTab() {
   const getCategoryColor = (category) => {
     switch (category) {
       case 'Mud Kitchens': return 'bg-[#8C4A14]'
-      case 'Garden Beds': return 'bg-[#5A6428]'
-      case 'Nature Play': return 'bg-[#96963C]'
+      case 'Garden Beds': return 'bg-[#A05828]'
+      case 'Nature Play': return 'bg-[#A05828]'
       case 'Climbing Structures': return 'bg-[#464F5F]'
       case 'Water Play': return 'bg-[#5A3C00]'
       case 'Cozy Hideouts': return 'bg-[#B43C1E]'
@@ -446,9 +415,8 @@ function GuidesTab() {
 function CraftsTab() {
   return (
     <div>
-      <p className="text-inkll text-sm mb-6">
-        Showing {crafts.length} free {crafts.length === 1 ? 'craft' : 'crafts'}. Tap a card to
-        see materials and instructions.
+      <p className="text-inkll text-sm mb-6 text-center">
+        Small ways to be outside with what is alive. Take one into the air.
       </p>
       {crafts.length > 0 ? (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">

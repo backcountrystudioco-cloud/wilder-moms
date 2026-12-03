@@ -26,7 +26,7 @@ export const BUILD_CATALOG = {
     slug: 'mycelium-donuts',
     title: 'Mycelium Donuts',
     subtitle: 'Grow a kid-sized mushroom farm in the shape of donuts',
-    cover: 'from-[#F0D2B4] via-[#96963C] to-[#5A6428]',
+    cover: 'from-[#F0D2B4] via-[#A05828] to-[#A05828]',
     type: 'lab',
     typeLabel: 'Lab Activity',
     dropMonth: 'Launch',

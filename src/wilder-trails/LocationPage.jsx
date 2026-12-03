@@ -72,10 +72,10 @@ export default function LocationPage() {
           className="mb-8 text-center"
         >
           <h1 className="font-serif text-4xl md:text-5xl text-ink mb-3">
-            Where are you exploring?
+            Where are you today?
           </h1>
           <p className="font-sans text-inkl text-lg max-w-md mx-auto">
-            Tell us your area and we'll find trails perfect for your family's adventure today.
+            City walks, day hikes, and hard trails. Set a place to sort by what is near you, or browse the whole list.
           </p>
         </motion.header>
 

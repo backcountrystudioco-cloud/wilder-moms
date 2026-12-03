@@ -29,8 +29,8 @@ import PaywallCard from '../components/PaywallCard'
 // =====================================================================
 function SkeletonView() {
   return (
-    <div className="min-h-screen bg-cream pt-28 md:pt-32 pb-24 md:pb-20">
-      <div className="max-w-3xl mx-auto px-4">
+    <div className="pb-8">
+      <div className="max-w-3xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}

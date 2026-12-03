@@ -50,16 +50,18 @@ export default function HikeCard({ hike, index = 0, showScore = false }) {
       className="bg-cream rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-inkll/10"
     >
       {/* Color-coded header based on difficulty */}
-      <div className={`relative p-4 border-b-4 ${difficultyColors[hike.difficulty].replace('/20', '')}`}>
+      <div className={`relative p-4 border-b-4 ${(difficultyColors[hike.difficulty] || 'bg-ink/10 text-ink border-ink/20').replace('/20', '')}`}>
         <div className="flex items-start justify-between">
           <div className="flex-1">
             {/* State badge */}
-            <span className={`inline-block px-2 py-0.5 rounded text-xs font-sans font-medium mb-2 ${stateColors[hike.state]}`}>
+            <span className={`inline-block px-2 py-0.5 rounded text-xs font-sans font-medium mb-2 ${stateColors[hike.state] || 'bg-ink/10 text-ink'}`}>
               {hike.state}
             </span>
             {/* Title */}
             <h3 className="font-serif text-xl text-ink mb-1">
-              {hike.title}
+              <Link to={`/wilder-trails/${hike.id}`} className="hover:text-ember">
+                {hike.title}
+              </Link>
             </h3>
             {/* Region */}
             <p className="text-inkl/70 font-sans text-sm">
@@ -93,23 +95,34 @@ export default function HikeCard({ hike, index = 0, showScore = false }) {
       <div className="p-5">
         {/* Difficulty & Stats Row */}
         <div className="flex items-center gap-2 mb-3 flex-wrap">
-          <span className={`px-3 py-1 rounded-full text-xs font-sans font-medium border ${difficultyColors[hike.difficulty]}`}>
-            {difficultyLabels[hike.difficulty]}
+          <span className={`px-3 py-1 rounded-full text-xs font-sans font-medium border ${difficultyColors[hike.difficulty] || 'bg-white text-ink border-ink/15'}`}>
+            {difficultyLabels[hike.difficulty] || 'Trail'}
           </span>
-          <span className="px-3 py-1 rounded-full bg-peach/20 text-inkl font-sans text-sm">
-            {hike.distanceLabel}
-          </span>
-          <span className="px-3 py-1 rounded-full bg-blush text-inkl font-sans text-sm">
-            {hike.durationLabel}
-          </span>
+          {hike.distanceLabel && (
+            <span className="px-3 py-1 rounded-full bg-peach/20 text-inkl font-sans text-sm">
+              {hike.distanceLabel}
+            </span>
+          )}
+          {hike.elevationLabel && (
+            <span className="px-3 py-1 rounded-full bg-white border border-ink/10 text-inkl font-sans text-sm">
+              {hike.elevationLabel} gain
+            </span>
+          )}
+          {hike.durationLabel && (
+            <span className="px-3 py-1 rounded-full bg-blush text-inkl font-sans text-sm">
+              {hike.durationLabel}
+            </span>
+          )}
         </div>
 
         {/* Age Range */}
-        <div className="mb-3">
-          <span className="text-inkl font-sans text-sm">
-            Ages: <span className="font-medium text-ink">{hike.ageRange}</span>
-          </span>
-        </div>
+        {hike.ageRange && (
+          <div className="mb-3">
+            <span className="text-inkl font-sans text-sm">
+              Ages: <span className="font-medium text-ink">{hike.ageRange}</span>
+            </span>
+          </div>
+        )}
 
         {/* Feature Badges */}
         <div className="flex flex-wrap gap-1.5 mb-4">
@@ -147,24 +160,29 @@ export default function HikeCard({ hike, index = 0, showScore = false }) {
 
         {/* Quick Info Row */}
         <div className="flex items-center gap-3 mb-3 text-xs text-inkl">
-          {/* Parking */}
+          {hike.parking && (
           <span className="flex items-center gap-1">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
             </svg>
             {hike.parking === 'free' ? 'Free Parking' : hike.parking === 'free_limited' ? 'Free/Limited' : 'Paid Parking'}
           </span>
+          )}
           {/* Duration */}
+          {hike.durationLabel && (
           <span className="flex items-center gap-1">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             {hike.durationLabel}
           </span>
+          )}
           {/* Shade */}
+          {hike.shadeLevel && (
           <span className="flex items-center gap-1">
             {hike.shadeLevel === 'low' ? 'Full Sun' : hike.shadeLevel === 'medium' ? 'Partial Shade' : 'Heavy Shade'}
           </span>
+          )}
         </div>
 
         {/* Description */}

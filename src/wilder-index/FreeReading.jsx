@@ -24,7 +24,7 @@ export default function FreeReading() {
   const handleUnlock = () => {
     // The full Wilder Index takes the user through the deeper onboarding
     // and into the dashboard.
-    window.location.href = '/'
+    window.location.href = '/wilder-homes#full'
   }
 
   const handleRestart = () => {
@@ -34,7 +34,7 @@ export default function FreeReading() {
 
   return (
     <div className="relative">
-      <div className="absolute top-5 left-5 z-10">
+      <div className="absolute top-24 left-5 z-10">
         <Link to="/" className="text-inkll text-xs hover:text-ink transition-colors">
           Back to home
         </Link>

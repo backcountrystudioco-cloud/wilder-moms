@@ -13,7 +13,7 @@ const premiumBuilds = [
     priceRange: '$35-65',
     ageRange: '2-12',
     badge: 'Most Popular',
-    color: 'bg-[#5A6428]',
+    color: 'bg-[#A05828]',
     description: 'Six bamboo poles become a cathedral of scarlet runners and sweet peas. In six weeks, bare bones transform into a breathing green cave. At season\'s end, everything except your saved seeds returns to earth.',
     designPhilosophy: '"Children deserve spaces that respond to time and care. This structure teaches patience — the cave you plant is not the cave you play in. The transformation itself becomes the narrative: remember when it was just sticks?"',
     architectNote: 'The teepee form is ancient — used by Indigenous peoples across North America for thousands of years. We\'re borrowing a form that has cradled human gathering for millennia. The vertical geometry creates a sense of enclosure while the open top allows light and air to circulate.',
@@ -152,7 +152,7 @@ const premiumBuilds = [
     priceRange: '$25-45',
     ageRange: '3-12',
     badge: 'Eco Build',
-    color: 'bg-[#96963C]',
+    color: 'bg-[#A05828]',
     description: 'Fresh willow cuttings pushed into soil become a living fence. By midsummer, you have a dense, breathable green wall. In three years, a permanent structure. Prunings become next year\'s building material.',
     designPhilosophy: '"Traditional hurdle-making dates to Iron Age Britain. We\'re giving children the most ancient building method — push a stick in earth, watch it grow. The wall becomes more substantial with their attention."',
     architectNote: 'Willow roots in 4-6 weeks. The same properties that make willow easy to propagate make it a metaphor for abundance — cut one branch, grow ten. Children who build this learn that living materials multiply value rather than depreciate.',
@@ -515,7 +515,7 @@ export default function WilderCampArchitect() {
                   <line x1="40" y1="260" x2="360" y2="260" className="stroke-ink stroke-2" />
                   
                   {/* Bean vine suggestion */}
-                  <path d="M 90 260 Q 150 180 200 40 Q 250 180 310 260" className="stroke-[#5A6428] stroke-1 fill-none stroke-dasharray" />
+                  <path d="M 90 260 Q 150 180 200 40 Q 250 180 310 260" className="stroke-[#A05828] stroke-1 fill-none stroke-dasharray" />
                   
                   {/* Title */}
                   <text x="350" y="295" className="fill-ember text-[9px] font-mono text-right">LIVING BEAN TEEPEE - ELEVATION</text>
@@ -531,8 +531,8 @@ export default function WilderCampArchitect() {
               className="space-y-6"
             >
               <div className="flex gap-4">
-                <div className="w-12 h-12 rounded-full bg-[#5A6428]/10 flex items-center justify-center flex-shrink-0">
-                  <svg className="w-6 h-6 text-[#5A6428]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <div className="w-12 h-12 rounded-full bg-[#A05828]/10 flex items-center justify-center flex-shrink-0">
+                  <svg className="w-6 h-6 text-[#A05828]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                 </div>
@@ -657,7 +657,7 @@ export default function WilderCampArchitect() {
 
                   {/* Technique Tag */}
                   <div className="mb-4">
-                    <span className="text-xs font-medium text-olive bg-[#F0F0D2] px-2 py-1 rounded">
+                    <span className="text-xs font-medium text-olive bg-[#F6E6C4] px-2 py-1 rounded">
                       {build.technique.name}
                     </span>
                   </div>

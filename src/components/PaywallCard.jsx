@@ -12,6 +12,8 @@ export default function PaywallCard({
   variant = 'inline', // 'inline' | 'detail' | 'banner'
   headline = 'Start the Wilder Builds subscription',
   subhead,
+  eyebrow = 'Wilder Builds · Members only',
+  benefits = subscriptionBenefits,
   defaultPlan = 'annual',
   onCheckoutStart,
 }) {
@@ -158,7 +160,7 @@ export default function PaywallCard({
       <div className={variant === 'banner' ? 'relative z-10 max-w-2xl mx-auto text-center' : ''}>
         {variant !== 'banner' && (
           <span className="inline-block text-xs font-medium uppercase tracking-widest text-ember mb-3">
-            Wilder Builds · Members only
+            {eyebrow}
           </span>
         )}
         <h3
@@ -184,7 +186,7 @@ export default function PaywallCard({
         {tierToggle}
 
         <ul className={variant === 'banner' ? 'space-y-2 mb-8 text-left max-w-md mx-auto' : 'space-y-2.5 mb-6'}>
-          {subscriptionBenefits.map((line, i) => (
+          {benefits.map((line, i) => (
             <li key={i} className="flex items-start gap-3">
               <span className={variant === 'banner' ? 'text-gold mt-0.5' : 'text-olive mt-0.5'}>
                 <svg className="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">

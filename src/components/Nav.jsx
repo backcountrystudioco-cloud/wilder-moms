@@ -1,167 +1,221 @@
-import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
-import { useAuth, SignInButton, SignUpButton, UserButton } from '@clerk/react'
-import { useBuildsAccess } from '../hooks/useBuildsAccess'
+import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { AnimatePresence, motion } from 'framer-motion'
+import { SignInButton, UserButton, useAuth } from '@clerk/react'
+import { linkIsActive, moreLinks, primaryLinks } from './siteNav'
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false)
-  const { isSignedIn, user } = useAuth()
-  const { hasAccess, status } = useBuildsAccess()
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [moreOpen, setMoreOpen] = useState(false)
+  const location = useLocation()
+  const { isSignedIn } = useAuth()
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20)
-    }
-    window.addEventListener('scroll', handleScroll)
+    const handleScroll = () => setScrolled(window.scrollY > 12)
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const handleNavClick = (e, targetId) => {
-    e.preventDefault()
-    const element = document.getElementById(targetId)
-    if (element) {
-      const offset = 80
-      const bodyRect = document.body.getBoundingClientRect().top
-      const elementRect = element.getBoundingClientRect().top
-      const elementPosition = elementRect - bodyRect
-      const offsetPosition = elementPosition - offset
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      })
+  useEffect(() => {
+    setMenuOpen(false)
+    setMoreOpen(false)
+  }, [location.pathname, location.search])
+
+  useEffect(() => {
+    if (!menuOpen) return undefined
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = previous
     }
-  }
+  }, [menuOpen])
+
+  const desktopLinks = primaryLinks.filter((link) => link.id !== 'connect')
 
   return (
-    <motion.nav
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
-      className={`
-        fixed top-0 left-0 right-0 z-[999]
-        backdrop-blur-md bg-cream/88
-        transition-all duration-300
-        ${scrolled ? 'border-b border-inkll/30' : 'border-b border-transparent'}
-      `}
+    <header
+      className={`fixed top-0 left-0 right-0 z-[60] backdrop-blur-md bg-cream/92 transition-shadow duration-300 ${
+        scrolled || menuOpen ? 'shadow-[0_1px_0_rgba(60,30,0,0.08)]' : ''
+      }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          {/* Logo + Wordmark */}
-          <Link to="/" className="flex items-center gap-3">
-            <div className="h-12 w-12 md:h-14 md:w-14 rounded-full overflow-hidden bg-parchment">
-              <img
-                src="/wilder_moms_logo.jpeg"
-                alt="Wilder Moms"
-                className="w-full h-full object-cover"
-              />
-            </div>
+        <div className="flex items-center gap-3 h-16 md:h-[4.5rem]">
+          <Link to="/" className="flex items-center gap-2.5 shrink-0 min-h-[44px]" aria-label="Wilder Moms, home">
+            <span className="h-10 w-10 md:h-11 md:w-11 rounded-full overflow-hidden bg-parchment">
+              <img src="/wilder_moms_logo.jpeg" alt="" className="w-full h-full object-cover" />
+            </span>
+            <span className="font-serif italic text-lg text-ink leading-none">
+              Wilder Moms
+            </span>
           </Link>
 
-          {/* Desktop Nav Links */}
-          <div className="hidden md:flex items-center gap-8">
-            {/* Wilder Habitat — the front door (the Index) */}
-            <Link
-              to="/"
-              className="font-sans font-medium text-sm uppercase tracking-[0.08em] text-ink hover:text-ember transition-colors"
-            >
-              Wilder Habitat
-            </Link>
+          <nav aria-label="Primary" className="hidden md:flex items-center gap-1 ml-4">
+            {desktopLinks.map((link) => {
+              const active = linkIsActive(link.to, location)
+              return (
+                <Link
+                  key={link.id}
+                  to={link.to}
+                  aria-current={active ? 'page' : undefined}
+                  className={`inline-flex items-center min-h-[44px] px-3 text-sm font-medium transition-colors ${
+                    active ? 'text-ember' : 'text-ink hover:text-ember'
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              )
+            })}
 
-            {/* Wilder Trails */}
-            <Link
-              to="/wilder-trails"
-              className="font-sans font-medium text-sm uppercase tracking-[0.08em] text-ink hover:text-ember transition-colors"
+            <div
+              className="relative"
+              onMouseEnter={() => setMoreOpen(true)}
+              onMouseLeave={() => setMoreOpen(false)}
             >
-              Wilder Trails
-            </Link>
-
-            {/* Trail Craft */}
-            <Link
-              to="/trail-craft"
-              className="font-sans font-medium text-sm uppercase tracking-[0.08em] text-ink hover:text-ember transition-colors"
-            >
-              Trail Craft
-            </Link>
-
-            {/* Wilder Philosophy */}
-            <Link
-              to="/wilder-philosophy"
-              className="font-sans font-medium text-sm uppercase tracking-[0.08em] text-ink hover:text-ember transition-colors"
-            >
-              Wilder Philosophy
-            </Link>
-          </div>
-
-          {/* Auth Buttons */}
-          <div className="flex items-center gap-3">
-            {isSignedIn && (
-              <Link
-                to="/wilder-homes?tab=premium"
-                className="hidden sm:inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wider px-3 py-1.5 rounded-full transition-colors"
-                title={
-                  hasAccess
-                    ? 'Your Premium Builds library — click to view'
-                    : status === 'expired'
-                    ? 'Renew your Premium Builds subscription'
-                    : 'Subscribe to Premium Builds — two PDFs every month'
-                }
+              <button
+                type="button"
+                aria-expanded={moreOpen}
+                aria-haspopup="true"
+                onClick={() => setMoreOpen((open) => !open)}
+                className="inline-flex items-center gap-1 min-h-[44px] px-3 text-sm font-medium text-ink hover:text-ember transition-colors"
               >
-                {hasAccess ? (
-                  <span className="bg-olive/15 text-olive border border-olive/30">
-                    <svg className="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor">
-                      <path d="M10 2a4 4 0 00-4 4v3H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-1V6a4 4 0 00-4-4zm-2 7V6a2 2 0 114 0v3H8z" />
-                    </svg>
-                    Library
-                  </span>
-                ) : status === 'expired' ? (
-                  <span className="bg-terra/15 text-terra border border-terra/30">
-                    Renew Premium
-                  </span>
-                ) : (
-                  <span className="bg-ember/10 text-ember border border-ember/25 relative">
-                    Premium
-                    <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-ember animate-pulse" />
-                  </span>
+                More
+                <svg className={`w-3.5 h-3.5 transition-transform ${moreOpen ? 'rotate-180' : ''}`} viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clipRule="evenodd" />
+                </svg>
+              </button>
+              <AnimatePresence>
+                {moreOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 6 }}
+                    transition={{ duration: 0.16 }}
+                    className="absolute right-0 top-full pt-2 w-80"
+                  >
+                    <div className="rounded-2xl bg-white border border-ink/10 shadow-xl p-2">
+                      {moreLinks.map((link) => (
+                        <Link
+                          key={link.to}
+                          to={link.to}
+                          className={`block rounded-xl px-3 py-2.5 hover:bg-cream transition-colors ${
+                            linkIsActive(link.to, location) ? 'bg-cream' : ''
+                          }`}
+                        >
+                          <span className="block text-sm font-medium text-ink">{link.label}</span>
+                          <span className="block text-xs text-inkl mt-0.5 leading-snug">{link.detail}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  </motion.div>
                 )}
-              </Link>
-            )}
-            <AnimatePresence mode="wait">
+              </AnimatePresence>
+            </div>
+          </nav>
+
+          <div className="ml-auto flex items-center gap-2">
+            <div className="hidden md:block">
               {isSignedIn ? (
-                <motion.div
-                  key="user-button"
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <UserButton />
-                </motion.div>
+                <UserButton />
               ) : (
-                <motion.div
-                  key="auth-buttons"
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ duration: 0.2 }}
-                  className="flex items-center gap-2"
-                >
-                  <SignInButton>
-                    <button className="font-sans font-medium text-sm px-4 py-2 text-ink hover:text-ember transition-colors">
-                      Sign In
-                    </button>
-                  </SignInButton>
-                  <SignUpButton>
-                    <button className="bg-ember text-white font-sans font-medium text-sm px-5 py-2.5 rounded-full hover:bg-forest transition-colors duration-300">
-                      Join the Waitlist
-                    </button>
-                  </SignUpButton>
-                </motion.div>
+                <SignInButton mode="modal">
+                  <button type="button" className="min-h-[44px] px-3 text-sm font-medium text-ink hover:text-ember transition-colors">
+                    Sign in
+                  </button>
+                </SignInButton>
               )}
-            </AnimatePresence>
+            </div>
+            <button
+              type="button"
+              className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full text-ink"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              {menuOpen ? (
+                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+                  <path strokeLinecap="round" d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              ) : (
+                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+                  <path strokeLinecap="round" d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+              )}
+            </button>
           </div>
         </div>
       </div>
-    </motion.nav>
+
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            id="mobile-menu"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
+            className="md:hidden fixed inset-x-0 top-16 bottom-0 z-[60] bg-cream overflow-y-auto"
+          >
+            <nav aria-label="Menu" className="px-4 pt-2 pb-28">
+              <p className="px-2 pt-3 pb-2 text-[11px] uppercase tracking-[0.16em] text-inkll">
+                You can start anywhere
+              </p>
+              {primaryLinks.map((link) => {
+                const active = linkIsActive(link.to, location)
+                return (
+                  <Link
+                    key={link.id}
+                    to={link.to}
+                    aria-current={active ? 'page' : undefined}
+                    className={`flex items-center justify-between min-h-[56px] px-3 rounded-2xl mb-1 ${
+                      active ? 'bg-white text-ember' : 'text-ink'
+                    }`}
+                  >
+                    <span>
+                      <span className="block font-medium">{link.label}</span>
+                      <span className="block text-xs mt-0.5 text-inkl">
+                        {link.hint}
+                      </span>
+                    </span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                )
+              })}
+
+              <p className="px-2 pt-6 pb-2 text-[11px] uppercase tracking-[0.16em] text-inkll">
+                Also here
+              </p>
+              {moreLinks.map((link) => (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  className="flex flex-col justify-center min-h-[52px] px-3 rounded-xl text-ink"
+                >
+                  <span className="font-medium text-sm">{link.label}</span>
+                  <span className="text-xs text-inkl">{link.detail}</span>
+                </Link>
+              ))}
+
+              <div className="mt-4 px-3">
+                {isSignedIn ? (
+                  <div className="flex items-center gap-3 min-h-[44px]">
+                    <UserButton />
+                    <span className="text-sm text-inkl">Your account</span>
+                  </div>
+                ) : (
+                  <SignInButton mode="modal">
+                    <button type="button" className="min-h-[44px] text-sm font-medium text-ink">
+                      Sign in
+                    </button>
+                  </SignInButton>
+                )}
+              </div>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   )
 }

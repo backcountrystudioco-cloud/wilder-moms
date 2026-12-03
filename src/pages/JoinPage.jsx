@@ -110,7 +110,7 @@ export default function JoinPage() {
       </div>
 
       {/* HERO */}
-      <section className="px-6 pt-14 md:pt-20 pb-14 md:pb-20">
+      <section className="px-6 pt-28 md:pt-32 pb-14 md:pb-20">
         <div className="max-w-3xl mx-auto text-center">
           <div className="h-32 w-32 md:h-40 md:w-40 mx-auto mb-8 rounded-full overflow-hidden bg-parchment shadow-ember/15 shadow-lg">
             <img

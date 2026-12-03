@@ -22,7 +22,7 @@ export default function Hero() {
             </span>
             <span className="w-1 h-1 rounded-full bg-inkll" />
             <span className="text-inkll font-sans text-xs uppercase tracking-[0.15em]">
-              For the second shift
+              Room for them, and for you
             </span>
           </motion.div>
 
@@ -33,8 +33,8 @@ export default function Hero() {
             custom={1}
             className="font-serif font-light text-5xl md:text-6xl lg:text-7xl text-ink leading-[0.95] mb-7 max-w-xl"
           >
-            The outside<br />
-            <em className="text-ember">you choose over the couch.</em>
+            Time with them.<br />
+            <em className="text-ember">A life of your own.</em>
           </motion.h1>
 
           <motion.p
@@ -44,8 +44,9 @@ export default function Hero() {
             custom={2}
             className="text-inkl font-sans text-base md:text-lg leading-relaxed mb-4 max-w-lg"
           >
-            Motherhood has more closed doors than open ones. The couch is the
-            softest kind. Some nights, you want a third.
+            Enough dependable company to enjoy your children, and enough
+            quiet to still have a day that is yours. Outside is where both
+            of those fit.
           </motion.p>
 
           <motion.p
@@ -55,7 +56,7 @@ export default function Hero() {
             custom={2.5}
             className="text-ink font-serif text-xl italic mb-8 max-w-md"
           >
-            Same trail. Same neighbors. Same parent half a bench away.
+            A walk. A friend. A slow afternoon with your kids.
           </motion.p>
 
           <motion.div
@@ -66,19 +67,19 @@ export default function Hero() {
             className="mb-7 flex flex-col sm:flex-row gap-3"
           >
             <Link
-              to="/welcome"
+              to="/wilder-trails"
               className="inline-flex items-center justify-center gap-2 bg-ember text-white px-7 py-3 rounded-full font-medium text-sm hover:bg-terra transition-colors"
             >
-              Find your wilder habitat
+              Step into the air
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
             </Link>
             <Link
-              to="/trail-craft"
+              to="/wilder-homes"
               className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full font-medium text-sm text-ember border border-ember hover:bg-ember/5 transition-colors"
             >
-              Make a trail craft
+              Your outdoor place
             </Link>
           </motion.div>
 
@@ -89,13 +90,7 @@ export default function Hero() {
             custom={4}
             className="text-inkll font-sans text-xs mb-7"
           >
-            <Link
-              to="/wilder-trails"
-              className="inline-flex items-center gap-1 text-inkll hover:text-ember transition-colors"
-            >
-              Or check nearby trails
-              <span aria-hidden="true">→</span>
-            </Link>
+            You do not have to arrange it. Nothing to catch up on afterward.
           </motion.p>
 
           <motion.div
@@ -119,7 +114,7 @@ export default function Hero() {
               ))}
             </div>
             <p className="text-inkl font-sans text-sm">
-              <span className="font-medium text-ink">240+</span> moms choosing small starts
+              <span className="font-medium text-ink">Other moms</span> in the middle of the same kind of day
             </p>
           </motion.div>
 
@@ -130,15 +125,15 @@ export default function Hero() {
             custom={6}
             className="mt-6 max-w-md text-inkll font-serif italic text-sm leading-relaxed"
           >
-            Daily outside beats occasional adventure.
+            Come as you are. That is the whole requirement.
           </motion.p>
         </div>
 
         {/* Visual: a child-led place with a mother's view */}
         <div className="relative min-h-[470px] md:min-h-0 overflow-hidden bg-forest">
           <img
-            src="/images/Gemini_Generated_Image_6ki03n6ki03n6ki0.jpeg"
-            alt="A mother's view of her kids outside"
+            src="/images/pinewood-picnic.png"
+            alt="Mothers on a picnic blanket in the pines while their children play nearby"
             className="absolute inset-0 w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-br from-forest/40 via-transparent to-ink/80" />
@@ -163,16 +158,16 @@ export default function Hero() {
             className="absolute right-5 bottom-6 md:right-10 md:bottom-10 w-[min(20rem,calc(100%-2.5rem))] rounded-2xl bg-cream/95 p-5 shadow-2xl backdrop-blur-sm"
           >
             <p className="text-ember font-sans text-[10px] font-medium uppercase tracking-[0.2em] mb-2">
-              A 5:42 p.m. kind of place
+              The practical test
             </p>
             <h2 className="font-serif text-2xl text-ink leading-tight mb-3">
-              You can see them. They can begin on their own.
+              With them, and still yours.
             </h2>
             <div className="grid grid-cols-2 gap-2 text-inkl font-sans text-xs">
-              <span className="border-t border-inkll/50 pt-2">A seat in the shade</span>
-              <span className="border-t border-inkll/50 pt-2">Room to make a mess</span>
-              <span className="border-t border-inkll/50 pt-2">One easy way in</span>
-              <span className="border-t border-inkll/50 pt-2">No directing required</span>
+              <span className="border-t border-inkll/50 pt-2">A walk</span>
+              <span className="border-t border-inkll/50 pt-2">A friend</span>
+              <span className="border-t border-inkll/50 pt-2">A slow afternoon</span>
+              <span className="border-t border-inkll/50 pt-2">Nothing to plan</span>
             </div>
           </motion.div>
         </div>

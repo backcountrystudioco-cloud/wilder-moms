@@ -72,8 +72,8 @@ function Dashboard() {
   }, [newlyUnlocked, achievements])
 
   return (
-    <div className="min-h-screen bg-cream">
-      <div className="pt-6 md:pt-8">
+    <div className="min-h-screen bg-cream pt-16">
+      <div className="pt-4 md:pt-6">
         <AuthCorner />
       </div>
       <div className="px-6 pt-10 pb-20">

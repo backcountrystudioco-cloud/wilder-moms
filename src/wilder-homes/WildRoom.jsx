@@ -25,7 +25,7 @@ const rooms = [
     name: 'The Grow Room',
     tagline: 'where children learn to wait',
     category: 'Patient · Living · Seasonal',
-    color: '#5A6428',
+    color: '#A05828',
     textColor: '#C8D890',
     principle: '"A garden teaches what no screen can: that some things cannot be hurried. That investment has a timeline that isn\'t yours to set."',
     builds: [

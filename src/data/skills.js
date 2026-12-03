@@ -10,7 +10,7 @@ export const pillars = {
     id: 'roam',
     name: 'Roam',
     icon: 'R',
-    color: '#5A6428',
+    color: '#A05828',
     description: 'Trail & Nature Skills',
     skills: [
       {

@@ -17,8 +17,8 @@ export default {
         inkl:     '#783C1E',
         inkll:    '#D2B496',
         gold:     '#D2961E',
-        olive:    '#96963C',
-        parchment:'#F0F0D2',
+        olive:    '#A05828',
+        parchment:'#F6E6C4',
         slate:    '#464F5F',
       },
       fontFamily: {
