@@ -3,11 +3,18 @@
 
 export const primaryLinks = [
   {
-    id: 'connect',
+    id: 'home',
     to: '/',
+    label: 'Outside',
+    short: 'Outside',
+    hint: 'Today’s walk. One tap.',
+  },
+  {
+    id: 'connect',
+    to: '/connect',
     label: 'Connect',
     short: 'Connect',
-    hint: 'What other moms are doing outside',
+    hint: 'Who else is going',
   },
   {
     id: 'outside',
@@ -15,13 +22,6 @@ export const primaryLinks = [
     label: 'Trails',
     short: 'Trails',
     hint: 'City walks to hard trails',
-  },
-  {
-    id: 'home',
-    to: '/wilder-homes',
-    label: 'Your outside',
-    short: 'Outside',
-    hint: 'The simple look first. The fuller reading after.',
   },
 ]
 
@@ -47,8 +47,7 @@ export function linkIsActive(to, location) {
   const [path] = to.split('?')
   const pathname = location.pathname || '/'
 
-  if (path === '/') return pathname === '/'
-  if (path === '/wilder-homes') return pathname.startsWith('/wilder-homes')
+  if (path === '/') return pathname === '/' || pathname.startsWith('/wilder-homes')
   if (path === '/wilder-trails') return pathname.startsWith('/wilder-trails')
   return pathname === path || pathname.startsWith(`${path}/`)
 }

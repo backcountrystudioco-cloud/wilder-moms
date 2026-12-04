@@ -5,13 +5,6 @@ import Hero from '../components/Hero'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import Footer from '../components/Footer'
 
-const withOtherMoms = [
-  { place: 'A walk', note: 'Went with a friend. Nobody had to organize it, and the evening was still hers.' },
-  { place: 'A slow afternoon', note: 'Stayed outside with the kids. They played. She sat. That was the whole plan.' },
-  { place: 'A stoop', note: 'Moved a chair into the sun so there was a place to be, without a project.' },
-  { place: 'Alone', note: 'Ten minutes under the tree on the corner. A little life of her own, close to home.' },
-]
-
 function RightNow() {
   return (
     <section id="connect" className="bg-cream py-16 md:py-20 px-6 scroll-mt-24">
@@ -23,18 +16,12 @@ function RightNow() {
           Other moms, out in the same kind of day.
         </h2>
         <p className="text-inkl text-base md:text-lg leading-relaxed mb-8">
-          Support she can count on, and room that is still hers. A walk, a friend, or a slow afternoon, without anyone running the day.
+          The walk is already picked. One tap if you want company. One tap if you want the hour alone.
         </p>
-        <ul className="bg-white rounded-3xl border border-ink/10 divide-y divide-ink/10">
-          {withOtherMoms.map((item) => (
-            <li key={item.place} className="px-6 py-5">
-              <p className="text-ember text-[11px] font-medium uppercase tracking-[0.16em] mb-1">
-                {item.place}
-              </p>
-              <p className="font-serif text-xl text-ink leading-snug">{item.note}</p>
-            </li>
-          ))}
-        </ul>
+        <Link to="/connect" className="inline-flex items-center gap-2 bg-ember text-white px-7 py-3 rounded-full font-medium text-sm hover:bg-terra transition-colors">
+          See who's going
+          <span aria-hidden="true">→</span>
+        </Link>
       </div>
     </section>
   )
@@ -156,10 +143,10 @@ function WilderHomeSection() {
               A simple look at what is already working. The longer reading comes after, if you want it.
             </p>
             <Link
-              to="/wilder-homes"
+              to="/"
               className="inline-flex items-center gap-2 bg-ember text-white px-7 py-3 rounded-full font-medium text-sm hover:bg-terra transition-colors"
             >
-              See the simple version
+              Open the day
               <span aria-hidden="true">→</span>
             </Link>
           </motion.div>
@@ -264,8 +251,8 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <RightNow />
       <WilderHomeSection />
+      <RightNow />
       <WilderTrailsSection />
       <WilderMomsIntro />
       <MotherhoodClosingManifesto />

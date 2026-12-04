@@ -32,7 +32,7 @@ export default function Nav() {
     }
   }, [menuOpen])
 
-  const desktopLinks = primaryLinks.filter((link) => link.id !== 'connect')
+  const desktopLinks = primaryLinks
 
   return (
     <header
@@ -42,7 +42,7 @@ export default function Nav() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-3 h-16 md:h-[4.5rem]">
-          <Link to="/" className="flex items-center gap-2.5 shrink-0 min-h-[44px]" aria-label="Wilder Moms, home">
+          <Link to="/story" className="flex items-center gap-2.5 shrink-0 min-h-[44px]" aria-label="Wilder Moms, the story">
             <span className="h-10 w-10 md:h-11 md:w-11 rounded-full overflow-hidden bg-parchment">
               <img src="/wilder_moms_logo.jpeg" alt="" className="w-full h-full object-cover" />
             </span>

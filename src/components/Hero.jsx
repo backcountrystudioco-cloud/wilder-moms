@@ -67,7 +67,7 @@ export default function Hero() {
             className="mb-7 flex flex-col sm:flex-row gap-3"
           >
             <Link
-              to="/wilder-trails"
+              to="/"
               className="inline-flex items-center justify-center gap-2 bg-ember text-white px-7 py-3 rounded-full font-medium text-sm hover:bg-terra transition-colors"
             >
               Step into the air
@@ -76,10 +76,10 @@ export default function Hero() {
               </svg>
             </Link>
             <Link
-              to="/wilder-homes"
+              to="/connect"
               className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full font-medium text-sm text-ember border border-ember hover:bg-ember/5 transition-colors"
             >
-              Your outdoor place
+              See who's going
             </Link>
           </motion.div>
 

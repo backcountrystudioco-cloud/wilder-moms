@@ -45,9 +45,9 @@ export function WilderTrailsProvider({ children }) {
   }, [location, familyInfo])
   
   // Store session data
-  const saveSession = () => {
+  const saveSession = (next) => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(sessionData))
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
     } catch (e) {
       console.warn('Failed to save WilderTrails session')
     }
@@ -56,22 +56,22 @@ export function WilderTrailsProvider({ children }) {
   // Update handlers
   const updateLocation = (loc) => {
     setLocation(loc)
-    saveSession()
+    saveSession({ ...sessionData, location: loc })
   }
   
   const updateFamilyInfo = (info) => {
     setFamilyInfo(info)
-    saveSession()
+    saveSession({ ...sessionData, familyInfo: info })
   }
   
   const updateTimeWindow = (time) => {
     setTimeWindow(time)
-    saveSession()
+    saveSession({ ...sessionData, timeWindow: time })
   }
   
   const updateVibe = (v) => {
     setVibe(v)
-    saveSession()
+    saveSession({ ...sessionData, vibe: v })
   }
   
   // Clear session (for starting fresh)

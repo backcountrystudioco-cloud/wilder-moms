@@ -5,6 +5,7 @@ import { WilderTrailsProvider } from './wilder-trails/WilderTrailsContext'
 import AppLayout from './components/AppLayout'
 import AppLayoutWithoutFooter from './components/AppLayoutWithoutFooter'
 import HomePage from './pages/HomePage'
+import ConnectPage from './pages/ConnectPage'
 import LandingPage from './pages/LandingPage'
 import MissionPage from './pages/MissionPage'
 import ExplorePage from './pages/ExplorePage'
@@ -37,7 +38,9 @@ function App() {
           <Nav />
           <div className="pb-20 md:pb-0">
           <Routes>
-            <Route path="/" element={<HomePage />} />
+            <Route path="/" element={<WilderHomesPage />} />
+            <Route path="/story" element={<HomePage />} />
+            <Route path="/connect" element={<ConnectPage />} />
             <Route path="/discover" element={<FreeReading />} />
             <Route path="/join" element={<JoinPage />} />
             <Route path="/welcome" element={<WilderIndexPage />} />
