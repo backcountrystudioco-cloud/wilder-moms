@@ -48,7 +48,7 @@ function ScoreExplainer({ dimension, score, onClose }) {
   )
 }
 
-export default function ScoreDashboard({ scores, summary }) {
+export default function ScoreDashboard({ scores, summary, eyebrow = 'Your Wilder pattern', heading = 'Six dimensions' }) {
   const [explainerDim, setExplainerDim] = useState(null)
   if (!scores) return null
   const strengthSet = new Set(summary?.strengths || [])
@@ -58,9 +58,9 @@ export default function ScoreDashboard({ scores, summary }) {
       <div className="flex items-baseline justify-between mb-5">
         <div>
           <p className="text-ember text-xs font-medium uppercase tracking-[0.2em] mb-1">
-            Your Wilder pattern
+            {eyebrow}
           </p>
-          <h2 className="font-serif text-2xl md:text-3xl text-ink">Six dimensions</h2>
+          <h2 className="font-serif text-2xl md:text-3xl text-ink">{heading}</h2>
         </div>
         {summary?.opportunity && (
           <p className="text-inkll text-xs hidden sm:block">

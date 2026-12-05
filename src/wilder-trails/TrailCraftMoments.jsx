@@ -7,7 +7,7 @@ import { getCurrentSeason } from '../data/seasonalPlants';
 
 const effortColors = {
   quick: 'bg-olive/10 text-olive border-olive/20',
-  medium: 'bg-gold/10 text-gold border-gold/20',
+  medium: 'bg-gold/20 text-ink border-gold/40',
   extended: 'bg-ember/10 text-ember border-ember/20',
 };
 

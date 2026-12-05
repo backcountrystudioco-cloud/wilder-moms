@@ -7,7 +7,7 @@ export const DIMENSIONS = {
     id: 'belonging',
     name: 'Belonging',
     chapter: 'Your People',
-    color: '#8C1E00', // ember
+    color: '#A9380D', // burnt rust
     accent: 'bg-ember/10',
     text: 'text-ember',
     border: 'border-ember/30',
@@ -19,7 +19,7 @@ export const DIMENSIONS = {
     id: 'independence',
     name: 'Independence',
     chapter: 'Room to Roam',
-    color: '#5A3C00', // forest
+    color: '#393F2E', // deep forest
     accent: 'bg-forest/10',
     text: 'text-forest',
     border: 'border-forest/30',
@@ -31,7 +31,7 @@ export const DIMENSIONS = {
     id: 'wonder',
     name: 'Wonder',
     chapter: 'Everyday Wonder',
-    color: '#D2961E', // gold
+    color: '#EFA725', // marigold
     accent: 'bg-gold/15',
     text: 'text-gold',
     border: 'border-gold/30',
@@ -43,10 +43,10 @@ export const DIMENSIONS = {
     id: 'restoration',
     name: 'Restoration',
     chapter: 'Places to Exhale',
-    color: '#A05828', // clay, sampled from the logo
-    accent: 'bg-olive/15',
-    text: 'text-olive',
-    border: 'border-olive/30',
+    color: '#382414', // earthy espresso
+    accent: 'bg-ink/10',
+    text: 'text-ink',
+    border: 'border-ink/20',
     description: 'Whether nearby places help you and your family pause, breathe, and come back calmer.',
     oneLine: 'A chair in the shade, a quiet block, a five-minute reset.',
     whyItMatters: 'Restoration is what outside gives back. If the only outdoor option is high-stimulation, even outside becomes more work.',
@@ -55,7 +55,7 @@ export const DIMENSIONS = {
     id: 'dailyNature',
     name: 'Nearby Nature',
     chapter: 'Nearby Nature',
-    color: '#F2A57B', // peach
+    color: '#F2A58A', // wild peach
     accent: 'bg-peach/30',
     text: 'text-ink',
     border: 'border-peach/40',
@@ -67,7 +67,7 @@ export const DIMENSIONS = {
     id: 'adventure',
     name: 'Adventure',
     chapter: 'Your Adventure Edge',
-    color: '#B43C1E', // terra
+    color: '#A9380D', // burnt rust
     accent: 'bg-terra/15',
     text: 'text-terra',
     border: 'border-terra/30',

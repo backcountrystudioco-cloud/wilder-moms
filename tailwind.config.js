@@ -7,23 +7,28 @@ export default {
   theme: {
     extend: {
       colors: {
-        ember:    '#8C1E00',
-        terra:    '#B43C1E',
-        peach:    '#F2A57B',
-        blush:    '#F0D2B4',
-        cream:    '#FAF6EE',
-        forest:   '#5A3C00',
-        ink:      '#3C1E00',
-        inkl:     '#783C1E',
-        inkll:    '#D2B496',
-        gold:     '#D2961E',
-        olive:    '#A05828',
-        parchment:'#F6E6C4',
-        slate:    '#464F5F',
+        cream:    '#FBF1E4', // warm cream
+        ember:    '#A9380D', // burnt rust
+        terra:    '#8E2F0B', // burnt rust, pressed
+        gold:     '#EFA725', // marigold
+        peach:    '#F2A58A', // wild peach
+        blush:    '#F8D3C4',
+        ink:      '#382414', // earthy espresso
+        inkl:     '#5E4536',
+        inkll:    '#64503F',
+        forest:   '#393F2E', // deep forest
+        olive:    '#393F2E',
+        parchment:'#F6E7D6',
+        slate:    '#382414',
       },
       fontFamily: {
         serif: ['Cormorant Garamond', 'Georgia', 'serif'],
         sans: ['DM Sans', 'system-ui', 'sans-serif'],
+        display: ['Outfit', 'DM Sans', 'system-ui', 'sans-serif'],
+        poster: ['Fraunces', 'Georgia', 'serif'],
+      },
+      borderRadius: {
+        '3xl': '1.15rem',
       },
     },
   },

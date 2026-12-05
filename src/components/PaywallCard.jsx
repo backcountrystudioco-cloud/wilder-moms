@@ -143,7 +143,7 @@ export default function PaywallCard({
     <div
       className={
         variant === 'banner'
-          ? 'bg-gradient-to-br from-[#5A3C00] via-[#8C4A14] to-[#D2961E] rounded-3xl p-8 md:p-12 text-white relative overflow-hidden'
+          ? 'bg-gradient-to-br from-forest via-ember to-gold rounded-3xl p-8 md:p-12 text-white relative overflow-hidden'
           : 'bg-white rounded-2xl border border-inkll/15 shadow-lg shadow-ink/5 p-6 md:p-8'
       }
     >

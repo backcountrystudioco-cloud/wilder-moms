@@ -70,9 +70,9 @@ export function CompanyTap({ trail, timeWindow, stroller }) {
 
   return (
     <div className="mt-4 text-sm text-inkl">
-      <p>You're going. {windowLabel(timeWindow)}{stroller ? ' · stroller' : ''}.</p>
+      <p>You're going{stroller ? ' with a stroller' : ''}. {windowLabel(timeWindow)}.</p>
       {others.length === 0 ? (
-        <p className="mt-1">No one else yet. If another mom taps, she meets you at the trailhead.</p>
+        <p className="mt-1">No one else yet. If another mom taps this walk, her name shows on Connect.</p>
       ) : (
         <ul className="mt-2">
           {others.map((person) => (

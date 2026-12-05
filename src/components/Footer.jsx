@@ -3,7 +3,7 @@ import { moreLinks, primaryLinks } from './siteNav'
 
 export default function Footer() {
   return (
-    <footer className="bg-[#3C1E00]">
+    <footer className="bg-ink">
       <div className="max-w-6xl mx-auto px-6 py-14">
         <div className="grid gap-10 md:grid-cols-[1.2fr_1fr_1fr]">
           <div>

@@ -12,14 +12,14 @@ function RightNow() {
         <p className="text-ember text-xs font-medium uppercase tracking-[0.2em] mb-3">
           Connect
         </p>
-        <h2 className="font-serif font-light text-4xl md:text-5xl text-ink leading-tight mb-4">
-          Other moms, out in the same kind of day.
+        <h2 className="font-display font-semibold text-4xl md:text-5xl text-ink leading-[0.95] tracking-tight mb-4">
+          A Saturday she can count on.
         </h2>
         <p className="text-inkl text-base md:text-lg leading-relaxed mb-8">
-          The walk is already picked. One tap if you want company. One tap if you want the hour alone.
+          The plan is already held. Familiar faces expect her. A small favor, once she knows them.
         </p>
         <Link to="/connect" className="inline-flex items-center gap-2 bg-ember text-white px-7 py-3 rounded-full font-medium text-sm hover:bg-terra transition-colors">
-          See who's going
+          Count me in
           <span aria-hidden="true">→</span>
         </Link>
       </div>
@@ -41,7 +41,7 @@ function WilderMomsIntro() {
           <p className="text-gold text-xs font-medium uppercase tracking-[0.2em] mb-6">
             Wilder Moms
           </p>
-          <h2 className="font-serif font-light text-4xl md:text-5xl lg:text-6xl leading-tight mb-10">
+          <h2 className="font-display font-semibold text-4xl md:text-5xl lg:text-6xl leading-[0.95] tracking-tight mb-10">
             Outside is how a low day lifts.
           </h2>
           <p className="font-serif text-xl md:text-2xl text-white/90 leading-relaxed mb-10">
@@ -81,7 +81,7 @@ function WilderTrailsSection() {
             <p className="text-ember text-xs font-medium uppercase tracking-[0.2em] mb-4">
               Wilder Trails
             </p>
-            <h2 className="font-serif font-light text-4xl md:text-5xl text-ink leading-tight mb-5">
+            <h2 className="font-display font-semibold text-4xl md:text-5xl text-ink leading-[0.95] tracking-tight mb-5">
               A walk you can leave.
             </h2>
             <p className="text-inkl text-base md:text-lg leading-relaxed mb-5">
@@ -127,7 +127,7 @@ function WilderHomeSection() {
             <p className="text-ember text-xs font-medium uppercase tracking-[0.2em] mb-4">
               Your outdoor place
             </p>
-            <h2 className="font-serif font-light text-4xl md:text-5xl text-ink leading-tight mb-5">
+            <h2 className="font-display font-semibold text-4xl md:text-5xl text-ink leading-[0.95] tracking-tight mb-5">
               Make the outside you have into a place you want.
             </h2>
             <p className="text-inkl text-base md:text-lg leading-relaxed mb-5">
@@ -189,7 +189,7 @@ function MotherhoodClosingManifesto() {
           animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
           transition={{ duration: 0.7 }}
         >
-          <h2 className="font-serif font-light text-3xl md:text-5xl text-white leading-tight mb-10">
+          <h2 className="font-display font-semibold text-3xl md:text-5xl text-white leading-[0.95] tracking-tight mb-10">
             Enough support. Enough room of her own.
           </h2>
           <div className="text-white/70 text-base md:text-lg leading-relaxed space-y-4 mb-10 max-w-2xl mx-auto text-left">

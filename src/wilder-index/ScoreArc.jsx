@@ -55,10 +55,7 @@ export default function ScoreArc({ dimension, score, animated = false, size = 'm
       <p className="font-sans text-xs font-medium uppercase tracking-wider mt-2 text-ink text-center">
         {dim.name}
       </p>
-      <p
-        className="font-serif italic text-xs mt-0.5"
-        style={{ color: dim.color }}
-      >
+      <p className="font-serif italic text-xs mt-0.5 text-inkl">
         {band.label}
       </p>
     </div>

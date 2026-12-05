@@ -1,175 +1,43 @@
-import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { fadeUpVariants } from '../hooks/useScrollReveal'
-
-const avatarInitials = ['MH', 'JL', 'SR', 'KC']
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-cream pt-24 md:pt-0 md:min-h-screen">
-      <div className="grid md:grid-cols-[0.9fr_1.1fr] md:min-h-screen">
-        {/* Content */}
-        <div className="flex flex-col justify-center px-6 md:px-12 lg:px-16 py-14 md:py-24">
-          <motion.div
-            variants={fadeUpVariants}
-            initial="hidden"
-            animate="visible"
-            custom={0}
-            className="flex items-center gap-3 mb-8"
-          >
-            <span className="text-ember font-sans font-medium text-xs uppercase tracking-[0.2em]">
-              Wilder Moms
-            </span>
-            <span className="w-1 h-1 rounded-full bg-inkll" />
-            <span className="text-inkll font-sans text-xs uppercase tracking-[0.15em]">
-              Room for them, and for you
-            </span>
-          </motion.div>
+    <section className="relative h-[100svh] min-h-[640px] bg-ink overflow-hidden">
+      <img
+        src="/images/hero-moms.jpg"
+        alt="Two mothers laughing together on a sunny trail"
+        className="absolute inset-0 h-full w-full object-cover object-[center_30%]"
+      />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(56,36,20,0.28)_0%,rgba(56,36,20,0)_16%,rgba(56,36,20,0)_32%,rgba(56,36,20,0.88)_48%,rgba(56,36,20,0.94)_100%)]" />
 
-          <motion.h1
-            variants={fadeUpVariants}
-            initial="hidden"
-            animate="visible"
-            custom={1}
-            className="font-serif font-light text-5xl md:text-6xl lg:text-7xl text-ink leading-[0.95] mb-7 max-w-xl"
+      <div className="relative z-10 flex h-full flex-col justify-end px-5 sm:px-8 md:px-14 pb-40 md:pb-24 max-w-3xl">
+        <p className="text-cream font-sans text-[11px] font-medium uppercase tracking-[0.32em] mb-3 [text-shadow:0_1px_10px_rgba(56,36,20,0.8)]">
+          Play outside
+        </p>
+        <h1 className="font-poster font-semibold text-cream text-[3.4rem] sm:text-6xl md:text-7xl leading-[0.88] mb-4 [text-shadow:0_2px_16px_rgba(56,36,20,0.75)]">
+          Raise a<br />
+          Little<br />
+          <em className="text-gold">Wild.</em>
+        </h1>
+        <p className="text-cream text-base sm:text-lg leading-snug max-w-md mb-6 [text-shadow:0_1px_10px_rgba(56,36,20,0.8)]">
+          Good trails. Great company. Kids in tow.
+          <br />
+          And the kind of life we want to raise them in.
+        </p>
+        <div className="grid grid-cols-2 gap-2 max-w-md">
+          <Link
+            to="/"
+            className="inline-flex items-center justify-center gap-1 bg-ember text-cream px-3 py-3 rounded-full font-sans font-semibold text-[11px] tracking-[0.12em] uppercase"
           >
-            Time with them.<br />
-            <em className="text-ember">A life of your own.</em>
-          </motion.h1>
-
-          <motion.p
-            variants={fadeUpVariants}
-            initial="hidden"
-            animate="visible"
-            custom={2}
-            className="text-inkl font-sans text-base md:text-lg leading-relaxed mb-4 max-w-lg"
+            Step into the air
+            <span aria-hidden="true">→</span>
+          </Link>
+          <Link
+            to="/connect"
+            className="inline-flex items-center justify-center bg-gold text-ink px-3 py-3 rounded-full font-sans font-semibold text-[11px] tracking-[0.12em] uppercase"
           >
-            Enough dependable company to enjoy your children, and enough
-            quiet to still have a day that is yours. Outside is where both
-            of those fit.
-          </motion.p>
-
-          <motion.p
-            variants={fadeUpVariants}
-            initial="hidden"
-            animate="visible"
-            custom={2.5}
-            className="text-ink font-serif text-xl italic mb-8 max-w-md"
-          >
-            A walk. A friend. A slow afternoon with your kids.
-          </motion.p>
-
-          <motion.div
-            variants={fadeUpVariants}
-            initial="hidden"
-            animate="visible"
-            custom={3}
-            className="mb-7 flex flex-col sm:flex-row gap-3"
-          >
-            <Link
-              to="/"
-              className="inline-flex items-center justify-center gap-2 bg-ember text-white px-7 py-3 rounded-full font-medium text-sm hover:bg-terra transition-colors"
-            >
-              Step into the air
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </Link>
-            <Link
-              to="/connect"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full font-medium text-sm text-ember border border-ember hover:bg-ember/5 transition-colors"
-            >
-              See who's going
-            </Link>
-          </motion.div>
-
-          <motion.p
-            variants={fadeUpVariants}
-            initial="hidden"
-            animate="visible"
-            custom={4}
-            className="text-inkll font-sans text-xs mb-7"
-          >
-            You do not have to arrange it. Nothing to catch up on afterward.
-          </motion.p>
-
-          <motion.div
-            variants={fadeUpVariants}
-            initial="hidden"
-            animate="visible"
-            custom={5}
-            className="flex items-center gap-4"
-          >
-            <div className="flex -space-x-2">
-              {avatarInitials.map((initials, i) => (
-                <div
-                  key={i}
-                  className="w-9 h-9 rounded-full border-2 border-cream bg-ember flex items-center justify-center"
-                  style={{ zIndex: avatarInitials.length - i }}
-                >
-                  <span className="text-white font-sans font-medium text-xs">
-                    {initials}
-                  </span>
-                </div>
-              ))}
-            </div>
-            <p className="text-inkl font-sans text-sm">
-              <span className="font-medium text-ink">Other moms</span> in the middle of the same kind of day
-            </p>
-          </motion.div>
-
-          <motion.p
-            variants={fadeUpVariants}
-            initial="hidden"
-            animate="visible"
-            custom={6}
-            className="mt-6 max-w-md text-inkll font-serif italic text-sm leading-relaxed"
-          >
-            Come as you are. That is the whole requirement.
-          </motion.p>
-        </div>
-
-        {/* Visual: a child-led place with a mother's view */}
-        <div className="relative min-h-[470px] md:min-h-0 overflow-hidden bg-forest">
-          <img
-            src="/images/pinewood-picnic.png"
-            alt="Mothers on a picnic blanket in the pines while their children play nearby"
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-br from-forest/40 via-transparent to-ink/80" />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
-
-          <motion.div
-            initial={{ opacity: 0, y: -16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.6 }}
-            className="absolute top-6 left-6 md:top-10 md:left-10"
-          >
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/90 px-3 py-2 text-ink font-sans text-xs uppercase tracking-wider shadow-lg">
-              <span className="w-2 h-2 rounded-full bg-olive" />
-              The mother's view
-            </span>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.7, duration: 0.7 }}
-            className="absolute right-5 bottom-6 md:right-10 md:bottom-10 w-[min(20rem,calc(100%-2.5rem))] rounded-2xl bg-cream/95 p-5 shadow-2xl backdrop-blur-sm"
-          >
-            <p className="text-ember font-sans text-[10px] font-medium uppercase tracking-[0.2em] mb-2">
-              The practical test
-            </p>
-            <h2 className="font-serif text-2xl text-ink leading-tight mb-3">
-              With them, and still yours.
-            </h2>
-            <div className="grid grid-cols-2 gap-2 text-inkl font-sans text-xs">
-              <span className="border-t border-inkll/50 pt-2">A walk</span>
-              <span className="border-t border-inkll/50 pt-2">A friend</span>
-              <span className="border-t border-inkll/50 pt-2">A slow afternoon</span>
-              <span className="border-t border-inkll/50 pt-2">Nothing to plan</span>
-            </div>
-          </motion.div>
+            Count me in
+          </Link>
         </div>
       </div>
     </section>

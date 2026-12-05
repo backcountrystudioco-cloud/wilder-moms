@@ -36,7 +36,7 @@ export default function Nav() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-[60] backdrop-blur-md bg-cream/92 transition-shadow duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-[60] bg-cream transition-shadow duration-300 ${
         scrolled || menuOpen ? 'shadow-[0_1px_0_rgba(60,30,0,0.08)]' : ''
       }`}
     >

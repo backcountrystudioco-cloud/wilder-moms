@@ -14,7 +14,9 @@ import PremiumTab from './PremiumTab'
 import { activities } from './activities'
 import { crafts } from './crafts'
 import { fadeUpVariants } from '../hooks/useScrollReveal'
+import SectionMark from '../components/SectionMark'
 import { useWilderIndex } from '../wilder-index/WilderIndexContext'
+import ScoreDashboard from '../wilder-index/ScoreDashboard'
 import { useWilderTrails } from '../wilder-trails/WilderTrailsContext'
 import { CompanyTap } from '../wilder-trails/CompanyTap'
 import { WINDOWS, directionsUrl, readyNear, walkFacts } from '../wilder-trails/todayWalk'
@@ -109,9 +111,9 @@ function PatternBanner() {
 //   6. Premium Builds — monthly PDF subscription (adaptive: marketing/library)
 
 const memberDay = [
-  'A second walk when the first is closed, too hot, or the wrong length',
+  'Another walk nearby, if this one is closed, too hot, or the wrong length',
   'Bathroom and stroller already checked, so the drive is not wasted',
-  'A week of small changes for the place you stay when you cannot leave',
+  'A week of small changes for the stoop, balcony, or yard when you stay',
 ]
 
 function Choice({ eyebrow, title, detail, action, href, to, trailTo, extra }) {
@@ -122,16 +124,46 @@ function Choice({ eyebrow, title, detail, action, href, to, trailTo, extra }) {
         {trailTo ? <Link to={trailTo} className="hover:text-ember">{title}</Link> : title}
       </h2>
       <p className="text-inkl text-sm leading-relaxed mb-4">{detail}</p>
-      {href ? (
+      {action && href ? (
         <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex bg-ember text-white px-5 py-2.5 rounded-full text-sm font-medium">
           {action}
         </a>
-      ) : (
+      ) : action && to ? (
         <Link to={to} className="inline-flex text-ember text-sm font-medium">
           {action}
         </Link>
-      )}
+      ) : null}
       {extra}
+    </article>
+  )
+}
+
+function NeighborhoodScore() {
+  const { scores, summary } = useWilderIndex()
+
+  if (scores) {
+    return (
+      <div className="mb-8">
+        <ScoreDashboard
+          scores={scores}
+          summary={summary}
+          eyebrow="Your neighborhood"
+          heading="How this block holds you."
+        />
+      </div>
+    )
+  }
+
+  return (
+    <article className="bg-white rounded-3xl border border-ink/10 p-5 md:p-6 mb-8">
+      <p className="text-ember text-[11px] font-medium uppercase tracking-[0.16em] mb-2">Your neighborhood</p>
+      <h2 className="font-serif text-2xl text-ink leading-tight mb-2">Read the block you live on.</h2>
+      <p className="text-inkl text-sm leading-relaxed mb-4">
+        Six scores. What is already working, and the one thing to grow. Familiar faces, a place to sit, trees on the way, room for them to roam.
+      </p>
+      <Link to="/welcome" className="inline-flex bg-ember text-white px-5 py-2.5 rounded-full text-sm font-medium">
+        Read your neighborhood
+      </Link>
     </article>
   )
 }
@@ -170,7 +202,7 @@ function OutsideDay() {
       },
       () => {
         setLocating(false)
-        setLocError('Location stayed off. Stay here, or browse the list.')
+        setLocError('Location stayed off. The walk below uses the last place we had.')
       },
       { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 },
     )
@@ -180,6 +212,7 @@ function OutsideDay() {
 
   return (
     <div className="max-w-2xl mx-auto text-left">
+      <p className="text-sm text-inkl mb-3">How long do you have?</p>
       <div className="flex flex-wrap gap-2 mb-4">
         {WINDOWS.map((item) => (
           <button
@@ -200,13 +233,13 @@ function OutsideDay() {
             stroller ? 'bg-ember text-white border-ember' : 'bg-white text-ink border-ink/15'
           }`}
         >
-          Stroller
+          With a stroller
         </button>
       </div>
 
       <div className="flex items-center justify-between gap-3 mb-5">
         <p className="text-sm text-inkl">
-          {origin ? `Near ${location.name || 'you'}` : 'Short walks that are ready'}
+          {origin ? `Near ${location.name || 'you'}` : 'A walk that is ready'}
         </p>
         <button type="button" onClick={useHere} className="text-sm text-ember">
           {locating ? 'Finding you' : 'Use where I am'}
@@ -217,7 +250,7 @@ function OutsideDay() {
       <div className="grid gap-4">
         {leave ? (
           <Choice
-            eyebrow="Leave soon"
+            eyebrow="Today's walk"
             title={leave.title}
             detail={`${walkFacts(leave)}${leave.region ? ` · ${leave.region}` : ''}`}
             action="Directions"
@@ -227,16 +260,16 @@ function OutsideDay() {
           />
         ) : (
           <Choice
-            eyebrow="Leave soon"
-            title="Nothing ready that close"
-            detail="Stay here. The list is there when you have a longer gap."
-            action="Browse trails"
+            eyebrow="Today's walk"
+            title="No walk that short nearby"
+            detail="Give yourself more time, or look through the trails."
+            action="Look through the trails"
             to="/wilder-trails"
           />
         )}
         {!loading && hasAccess && backup && (
           <Choice
-            eyebrow="If that one will not work"
+            eyebrow="If this one will not work"
             title={backup.title}
             detail={`${walkFacts(backup)}${backup.region ? ` · ${backup.region}` : ''}`}
             action="Directions"
@@ -247,28 +280,22 @@ function OutsideDay() {
         {!loading && !hasAccess && (
           <div id="full" className="scroll-mt-24">
             <PaywallCard
-              headline="When the first walk will not work"
+              headline="Another walk, if this one will not work"
               eyebrow="Membership"
-              subhead="The first walk is free. Membership is the second choice, already checked, and a week for the place you stay."
+              subhead="This walk is free. Membership is a second one nearby, already checked, plus a week of small changes for the place you stay."
               benefits={memberDay}
             />
           </div>
         )}
         <Choice
-          eyebrow="Stay here"
-          title="A chair in the sun."
-          detail="They play. You sit. Stoop, balcony, yard, or the tree you can reach. Nothing to buy."
-          action={hasAccess ? 'The week for this place' : 'What is already working'}
-          to={hasAccess ? '/welcome' : '/discover'}
+          eyebrow="Not leaving"
+          title="Sit outside where you are."
+          detail="A stoop, a balcony, a yard, or a tree you can reach. They play. You sit."
+          action={hasAccess ? 'The week for this place' : undefined}
+          to={hasAccess ? '/welcome' : undefined}
         />
       </div>
 
-      <p className="mt-8 text-sm text-inkl">
-        When you are back, a photo of{' '}
-        <Link to="/trail-craft" className="underline decoration-inkll underline-offset-4 hover:text-ember">
-          what came home in a pocket
-        </Link>.
-      </p>
     </div>
   )
 }
@@ -277,21 +304,11 @@ export default function WilderHomesPage() {
   return (
     <div className="min-h-screen bg-cream pt-20 pb-16">
       <div className="max-w-6xl mx-auto px-4">
-        <motion.div
-          initial="hidden"
-          animate="visible"
-          variants={fadeUpVariants}
-          custom={0}
-          className="mb-8 pt-8 max-w-2xl mx-auto"
-        >
-          <p className="text-ember text-[11px] font-medium uppercase tracking-[0.16em] mb-3">
-            Outside
-          </p>
-          <h1 className="font-serif text-4xl md:text-5xl text-ink leading-tight">
-            Out before the gap closes.
-          </h1>
-        </motion.div>
+        <div className="pt-6 max-w-2xl mx-auto">
+          <SectionMark id="basecamp" tone="ember" kicker="Basecamp" title="A walk for the time you have." />
+        </div>
 
+        <NeighborhoodScore />
         <OutsideDay />
       </div>
     </div>

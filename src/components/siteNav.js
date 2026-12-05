@@ -5,16 +5,16 @@ export const primaryLinks = [
   {
     id: 'home',
     to: '/',
-    label: 'Outside',
-    short: 'Outside',
-    hint: 'Today’s walk. One tap.',
+    label: 'Basecamp',
+    short: 'Basecamp',
+    hint: 'Your home in the community.',
   },
   {
     id: 'connect',
     to: '/connect',
     label: 'Connect',
     short: 'Connect',
-    hint: 'Who else is going',
+    hint: 'Saturday. The plan is held.',
   },
   {
     id: 'outside',

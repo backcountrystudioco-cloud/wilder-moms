@@ -36,7 +36,7 @@ function App() {
         <WilderTrailsProvider>
           <WilderIndexProvider>
           <Nav />
-          <div className="pb-20 md:pb-0">
+          <div className="pb-32 md:pb-0">
           <Routes>
             <Route path="/" element={<WilderHomesPage />} />
             <Route path="/story" element={<HomePage />} />

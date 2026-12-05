@@ -108,7 +108,7 @@ export default function FreePitch({ onStart, onSkip }) {
           <h2 className="font-serif font-light text-2xl md:text-4xl leading-tight mb-5">
             Unlock your{' '}
             <em className="text-gold">Wilder Habitat</em>
-            <span className="block text-inkll text-base md:text-lg font-sans mt-2">
+            <span className="block text-cream/80 text-base md:text-lg font-sans mt-2">
               a living blueprint that evolves with your family.
             </span>
           </h2>
