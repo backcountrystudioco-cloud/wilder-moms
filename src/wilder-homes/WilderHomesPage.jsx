@@ -307,7 +307,7 @@ export default function WilderHomesPage() {
         <div className="pt-6 max-w-2xl mx-auto">
           <SectionMark
             image="/images/banner-basecamp.jpg"
-            alt="Two mothers at camp, with a tent in the meadow"
+            alt="Two mothers on a porch, with a toddler stacking stones"
             kicker="Basecamp"
             title="The space you have. The outside where you live."
           />

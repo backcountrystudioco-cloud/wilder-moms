@@ -85,13 +85,14 @@ export default function ConnectPage() {
 
   return (
     <div className="min-h-screen bg-cream pt-24 pb-20">
-      <div className="max-w-2xl mx-auto px-4">
+      <div className="max-w-6xl mx-auto px-4">
         <SectionMark
           image="/images/banner-connect.jpg"
           alt="A circle of mothers together outside"
           kicker="Connect"
           title="Saturday is already planned."
         />
+        <div className="max-w-2xl mx-auto">
         <p className="text-inkl leading-relaxed mb-3">
           A walk near {place}. Someone else holds the plan. You show up, and the faces get familiar.
         </p>
@@ -210,6 +211,7 @@ export default function ConnectPage() {
             </ul>
           )}
         </section>
+        </div>
       </div>
     </div>
   )
