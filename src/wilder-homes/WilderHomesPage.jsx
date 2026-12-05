@@ -305,7 +305,12 @@ export default function WilderHomesPage() {
     <div className="min-h-screen bg-cream pt-20 pb-16">
       <div className="max-w-6xl mx-auto px-4">
         <div className="pt-6 max-w-2xl mx-auto">
-          <SectionMark id="basecamp" tone="ember" kicker="Basecamp" title="A walk for the time you have." />
+          <SectionMark
+            image="/images/banner-basecamp.jpg"
+            alt="Two mothers at camp, with a tent in the meadow"
+            kicker="Basecamp"
+            title="The space you have. The outside where you live."
+          />
         </div>
 
         <NeighborhoodScore />

@@ -120,7 +120,12 @@ export default function TrailCatalog() {
   return (
     <div className="min-h-screen bg-cream pt-24 pb-20">
       <div className="max-w-6xl mx-auto px-4">
-        <SectionMark id="trails" tone="forest" kicker="Trails" title="City walks to alpine days." />
+        <SectionMark
+          image="/images/banner-trails.jpg"
+          alt="Two mothers on a trail, with kids walking ahead"
+          kicker="Trails"
+          title="City walks to alpine days."
+        />
         <div className="sticky top-16 z-30 -mx-4 px-4 pt-3 pb-4 bg-cream/95 backdrop-blur-md border-b border-ink/10">
           <div className="flex justify-end mb-3">
             <Link to="/wilder-trails/location" className="text-sm text-ember shrink-0">

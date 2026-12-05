@@ -7,7 +7,7 @@ export const primaryLinks = [
     to: '/',
     label: 'Basecamp',
     short: 'Basecamp',
-    hint: 'Your home in the community.',
+    hint: 'The place you have, and the outside around it.',
   },
   {
     id: 'connect',
