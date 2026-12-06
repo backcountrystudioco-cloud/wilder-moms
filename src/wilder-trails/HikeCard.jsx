@@ -24,7 +24,7 @@ const stateColors = {
   'Texas': 'bg-red-100 text-red-800',
 }
 
-export default function HikeCard({ hike, index = 0, showScore = false }) {
+export default function HikeCard({ hike, index = 0, showScore = false, driveMiles = null }) {
   const { savedHikes, toggleSavedHike } = useUser()
   const isSaved = savedHikes.includes(hike.id)
   const [isExpanded, setIsExpanded] = useState(false)
@@ -66,6 +66,12 @@ export default function HikeCard({ hike, index = 0, showScore = false }) {
             {/* Region */}
             <p className="text-inkl/70 font-sans text-sm">
               {hike.region}
+              {Number.isFinite(driveMiles) && (
+                <span>
+                  {' '}
+                  · {Math.max(1, Math.round(driveMiles))} {Math.round(driveMiles) <= 1 ? 'mile' : 'miles'} away
+                </span>
+              )}
             </p>
           </div>
           {/* Save Button */}

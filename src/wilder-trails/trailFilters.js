@@ -24,6 +24,9 @@ export function milesBetween(a, b) {
 
 const DIFFICULTY_RANK = { challenging: 0, moderate: 1, easy: 2 }
 
+// A drive she might actually make. A 10-hour trail stays out of the default list.
+export const NEAR_MILES = 60
+
 export function filterHikes(hikes, filters, origin) {
   const query = (filters.query || '').trim().toLowerCase()
   return hikes.filter((hike) => {
@@ -47,9 +50,13 @@ export function filterHikes(hikes, filters, origin) {
     if (filters.paved && !hike.isPaved) return false
     if (filters.water && !hike.hasWater) return false
     if (filters.views && !hike.hasViews) return false
-    if (filters.near && origin) {
+    if (filters.youngestAge != null && hike.ageMin != null && hike.ageMax != null) {
+      if (filters.youngestAge < hike.ageMin || filters.youngestAge > hike.ageMax) return false
+    }
+    if (filters.near && origin && !filters.state) {
       const miles = milesBetween(origin, hike)
-      if (miles == null || miles > 40) return false
+      const cap = filters.maxMiles ?? NEAR_MILES
+      if (miles == null || miles > cap) return false
     }
     return true
   })

@@ -6,7 +6,7 @@ import { useLocation } from '../hooks/useLocation'
 import ProgressStepper from './ProgressStepper'
 
 // Location presets
-const locationPresets = [
+export const locationPresets = [
   { name: 'Denver Metro', lat: 39.7392, lon: -104.9903, state: 'Colorado' },
   { name: 'Boulder', lat: 40.0150, lon: -105.2705, state: 'Colorado' },
   { name: 'Longmont', lat: 40.1672, lon: -105.1000, state: 'Colorado' },

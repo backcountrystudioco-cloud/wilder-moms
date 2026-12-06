@@ -15,8 +15,8 @@ import { activities } from './activities'
 import { crafts } from './crafts'
 import { fadeUpVariants } from '../hooks/useScrollReveal'
 import SectionMark from '../components/SectionMark'
+import BlockReading from './BlockReading'
 import { useWilderIndex } from '../wilder-index/WilderIndexContext'
-import ScoreDashboard from '../wilder-index/ScoreDashboard'
 import { useWilderTrails } from '../wilder-trails/WilderTrailsContext'
 import { CompanyTap } from '../wilder-trails/CompanyTap'
 import { WINDOWS, directionsUrl, readyNear, walkFacts } from '../wilder-trails/todayWalk'
@@ -138,36 +138,6 @@ function Choice({ eyebrow, title, detail, action, href, to, trailTo, extra }) {
   )
 }
 
-function NeighborhoodScore() {
-  const { scores, summary } = useWilderIndex()
-
-  if (scores) {
-    return (
-      <div className="mb-8">
-        <ScoreDashboard
-          scores={scores}
-          summary={summary}
-          eyebrow="Your neighborhood"
-          heading="How this block holds you."
-        />
-      </div>
-    )
-  }
-
-  return (
-    <article className="bg-white rounded-3xl border border-ink/10 p-5 md:p-6 mb-8">
-      <p className="text-ember text-[11px] font-medium uppercase tracking-[0.16em] mb-2">Your neighborhood</p>
-      <h2 className="font-serif text-2xl text-ink leading-tight mb-2">Read the block you live on.</h2>
-      <p className="text-inkl text-sm leading-relaxed mb-4">
-        Six scores. What is already working, and the one thing to grow. Familiar faces, a place to sit, trees on the way, room for them to roam.
-      </p>
-      <Link to="/welcome" className="inline-flex bg-ember text-white px-5 py-2.5 rounded-full text-sm font-medium">
-        Read your neighborhood
-      </Link>
-    </article>
-  )
-}
-
 function OutsideDay() {
   const { location, updateLocation, timeWindow, updateTimeWindow, familyInfo } = useWilderTrails()
   const { hasAccess, loading } = useBuildsAccess()
@@ -212,6 +182,9 @@ function OutsideDay() {
 
   return (
     <div className="max-w-2xl mx-auto text-left">
+      <p className="text-ember text-[11px] font-medium uppercase tracking-[0.16em] mb-2">Farther than the block</p>
+      <h2 className="font-serif text-2xl text-ink leading-tight mb-1">When you can leave.</h2>
+      <p className="text-inkl text-sm leading-relaxed mb-4">A ready walk near home. Staying on the block still counts.</p>
       <p className="text-sm text-inkl mb-3">How long do you have?</p>
       <div className="flex flex-wrap gap-2 mb-4">
         {WINDOWS.map((item) => (
@@ -313,7 +286,7 @@ export default function WilderHomesPage() {
           />
         </div>
 
-        <NeighborhoodScore />
+        <BlockReading />
         <OutsideDay />
       </div>
     </div>

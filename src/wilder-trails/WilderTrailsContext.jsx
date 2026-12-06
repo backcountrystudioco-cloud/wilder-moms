@@ -61,7 +61,12 @@ export function WilderTrailsProvider({ children }) {
   
   const updateFamilyInfo = (info) => {
     setFamilyInfo(info)
-    saveSession({ ...sessionData, familyInfo: info })
+    const next = { ...sessionData, familyInfo: info }
+    if (info && Object.prototype.hasOwnProperty.call(info, 'timeWindow')) {
+      setTimeWindow(info.timeWindow)
+      next.timeWindow = info.timeWindow
+    }
+    saveSession(next)
   }
   
   const updateTimeWindow = (time) => {
