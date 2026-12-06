@@ -19,7 +19,8 @@ import BlockReading from './BlockReading'
 import { useWilderIndex } from '../wilder-index/WilderIndexContext'
 import { useWilderTrails } from '../wilder-trails/WilderTrailsContext'
 import { CompanyTap } from '../wilder-trails/CompanyTap'
-import { WINDOWS, directionsUrl, readyNear, walkFacts } from '../wilder-trails/todayWalk'
+import { locationPresets } from '../wilder-trails/LocationPage'
+import { WINDOWS, directionsUrl, localPaths, walkFacts } from '../wilder-trails/todayWalk'
 import { DIMENSIONS, DIMENSION_ORDER } from '../wilder-index/dimensions'
 import { kidsAges } from '../wilder-index/personalize'
 
@@ -138,6 +139,14 @@ function Choice({ eyebrow, title, detail, action, href, to, trailTo, extra }) {
   )
 }
 
+function whereLine(trail) {
+  const region = trail.region || ''
+  const city = region.match(/^City of ([A-Za-z .'-]+?) Parks/)
+  if (city) return city[1].trim()
+  if (region.length > 32) return null
+  return region || null
+}
+
 function OutsideDay() {
   const { location, updateLocation, timeWindow, updateTimeWindow, familyInfo } = useWilderTrails()
   const { hasAccess, loading } = useBuildsAccess()
@@ -148,8 +157,11 @@ function OutsideDay() {
   const gap = WINDOWS.find((item) => item.id === timeWindow) || WINDOWS[1]
   const origin = location?.lat != null ? { lat: location.lat, lon: location.lon } : null
   const choices = useMemo(
-    () => readyNear(origin, gap.max, gap.miles, stroller),
-    [origin, gap.max, gap.miles, stroller],
+    () => localPaths(origin, gap.max, stroller),
+    [origin, gap.max, stroller],
+  )
+  const cities = locationPresets.filter((place) =>
+    ['Longmont', 'Boulder', 'Denver Metro', 'Fort Collins', 'Golden'].includes(place.name),
   )
 
   const useHere = () => {
@@ -184,7 +196,27 @@ function OutsideDay() {
     <div className="max-w-2xl mx-auto text-left">
       <p className="text-ember text-[11px] font-medium uppercase tracking-[0.16em] mb-2">Farther than the block</p>
       <h2 className="font-serif text-2xl text-ink leading-tight mb-1">When you can leave.</h2>
-      <p className="text-inkl text-sm leading-relaxed mb-4">A ready walk near home. Staying on the block still counts.</p>
+      <p className="text-inkl text-sm leading-relaxed mb-4">A path in your city. A few minutes from home, not a drive to the next town.</p>
+      <div className="flex flex-wrap gap-2 mb-4">
+        {cities.map((place) => (
+          <button
+            key={place.name}
+            type="button"
+            onClick={() => updateLocation({
+              lat: place.lat,
+              lon: place.lon,
+              city: place.name,
+              state: place.state || '',
+              name: place.name,
+            })}
+            className={`px-4 py-2 rounded-full text-sm border ${
+              location?.name === place.name ? 'bg-ember text-white border-ember' : 'bg-white text-ink border-ink/15'
+            }`}
+          >
+            {place.name}
+          </button>
+        ))}
+      </div>
       <p className="text-sm text-inkl mb-3">How long do you have?</p>
       <div className="flex flex-wrap gap-2 mb-4">
         {WINDOWS.map((item) => (
@@ -225,7 +257,11 @@ function OutsideDay() {
           <Choice
             eyebrow="Today's walk"
             title={leave.title}
-            detail={`${walkFacts(leave)}${leave.region ? ` · ${leave.region}` : ''}`}
+            detail={[
+              leave.driveMiles != null ? `${Math.max(1, Math.round(leave.driveMiles))} ${Math.round(leave.driveMiles) <= 1 ? 'mile' : 'miles'} away` : null,
+              walkFacts(leave),
+              whereLine(leave),
+            ].filter(Boolean).join(' · ')}
             action="Directions"
             href={directionsUrl(leave)}
             trailTo={`/wilder-trails/${leave.id}`}
@@ -234,8 +270,10 @@ function OutsideDay() {
         ) : (
           <Choice
             eyebrow="Today's walk"
-            title="No walk that short nearby"
-            detail="Give yourself more time, or look through the trails."
+            title={origin ? 'No path this close yet' : 'Which city are you in?'}
+            detail={origin
+              ? 'Nothing in town matched. Look through the trails, or try the next city over only if you mean to.'
+              : 'Pick the city, and this stays a short path there.'}
             action="Look through the trails"
             to="/wilder-trails"
           />
@@ -244,7 +282,11 @@ function OutsideDay() {
           <Choice
             eyebrow="If this one will not work"
             title={backup.title}
-            detail={`${walkFacts(backup)}${backup.region ? ` · ${backup.region}` : ''}`}
+            detail={[
+              backup.driveMiles != null ? `${Math.max(1, Math.round(backup.driveMiles))} ${Math.round(backup.driveMiles) <= 1 ? 'mile' : 'miles'} away` : null,
+              walkFacts(backup),
+              whereLine(backup),
+            ].filter(Boolean).join(' · ')}
             action="Directions"
             href={directionsUrl(backup)}
             trailTo={`/wilder-trails/${backup.id}`}

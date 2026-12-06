@@ -5160,7 +5160,7 @@ export const hikes = [
     ageMin: 2,
     ageMax: 12,
     state: 'Colorado',
-    region: 'Lyons',
+    region: 'Longmont',
     description: 'A nearly flat, well-maintained paved and gravel loop around scenic McIntosh Lake with stunning views of Longs Peak and Mt. Meeker. Wheelchair and stroller accessible with gentle grades. Playground nearby. Perfect for families with toddlers.',
     strollerFriendly: true,
     dogsAllowed: true,
